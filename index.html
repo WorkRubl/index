@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChatGPT-5 — Будущее уже здесь</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      overflow-x: hidden;
+      color: white;
+      font-family: sans-serif;
+    }
+    #hero {
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: -1;
+    }
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+  </style>
+</head>
+<body>
+
+<!-- HERO СЦЕНА -->
+<section id="hero" class="relative">
+  <canvas id="bg"></canvas>
+  <div class="text-center z-10">
+    <h1 class="text-6xl font-bold fade-in">🚀 ChatGPT-5</h1>
+    <p class="mt-4 text-2xl fade-in">Искусственный интеллект нового поколения</p>
+  </div>
+</section>
+
+<!-- БЛОК ОСОБЕННОСТЕЙ -->
+<section class="p-12 grid md:grid-cols-3 gap-8 bg-gray-900">
+  <div class="bg-gray-800 p-8 rounded-xl fade-in hover:scale-105 transition">
+    <h2 class="text-3xl font-bold mb-4">⚡ Мгновенные ответы</h2>
+    <p>Обработка запросов быстрее, чем вы успеете моргнуть.</p>
+  </div>
+  <div class="bg-gray-800 p-8 rounded-xl fade-in hover:scale-105 transition">
+    <h2 class="text-3xl font-bold mb-4">🧠 Глубокое понимание</h2>
+    <p>Сложные концепции становятся доступными за секунды.</p>
+  </div>
+  <div class="bg-gray-800 p-8 rounded-xl fade-in hover:scale-105 transition">
+    <h2 class="text-3xl font-bold mb-4">🌍 Мультимодальность</h2>
+    <p>Работает с текстом, изображениями, видео и звуком одновременно.</p>
+  </div>
+</section>
+
+<!-- ВИДЕОФОН -->
+<section class="relative h-screen flex items-center justify-center text-center">
+  <video autoplay muted loop playsinline class="absolute w-full h-full object-cover">
+    <source src="https://samplelib.com/lib/preview/mp4/sample-5s.mp4" type="video/mp4">
+  </video>
+  <div class="relative z-10 p-6 bg-black bg-opacity-60 rounded-xl fade-in">
+    <h2 class="text-4xl font-bold">Окунись в будущее</h2>
+    <p class="mt-4">ChatGPT-5 — это твой персональный помощник в любой сфере.</p>
+  </div>
+</section>
+
+<script>
+// ====== THREE.JS ЛОГО ======
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ canvas: document.querySelector('#bg'), alpha: true });
+renderer.setSize(window.innerWidth, window.innerHeight);
+
+const geometry = new THREE.TorusKnotGeometry(10, 3, 100, 16);
+const material = new THREE.MeshStandardMaterial({ color: 0x00ffcc, wireframe: true });
+const torusKnot = new THREE.Mesh(geometry, material);
+scene.add(torusKnot);
+
+const light = new THREE.PointLight(0xffffff, 1);
+light.position.set(20, 20, 20);
+scene.add(light);
+
+camera.position.z = 40;
+
+function animate() {
+  requestAnimationFrame(animate);
+  torusKnot.rotation.x += 0.003;
+  torusKnot.rotation.y += 0.003;
+  renderer.render(scene, camera);
+}
+animate();
+
+window.addEventListener('resize', () => {
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+});
+
+// ====== GSAP АНИМАЦИИ ======
+gsap.utils.toArray('.fade-in').forEach((el, i) => {
+  gsap.to(el, { opacity: 1, y: 0, delay: i * 0.3, duration: 1, ease: "power2.out" });
+});
+</script>
+
+</body>
+</html>
